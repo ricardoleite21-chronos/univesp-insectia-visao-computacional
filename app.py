@@ -1,0 +1,57 @@
+from io import BytesIO
+from flask import Flask,Request,abort,jsonify,render_template,request,send_file
+from modelo import abrir,classificar,CLASSES,ilustração,LIMITE_BYTES
+
+class MemoryRequest(Request):
+    def _get_file_stream(self,total_content_length,content_type,filename=None,content_length=None):
+        return BytesIO()
+
+
+app=Flask(__name__)
+app.request_class=MemoryRequest
+app.config["MAX_CONTENT_LENGTH"]=LIMITE_BYTES+64*1024
+app.config["MAX_FORM_MEMORY_SIZE"]=64*1024
+app.config["MAX_FORM_PARTS"]=3
+
+
+def resposta(r=None,erro=None,codigo=200):
+    if request.path.startswith("/api/"):
+        return jsonify(resultado=r,erro=erro),codigo
+    return render_template("index.html",r=r,erro=erro,classes=CLASSES),codigo
+
+
+@app.errorhandler(413)
+def grande(_):
+    return resposta(erro="Envio acima do limite de 2 MiB.",codigo=413)
+
+
+@app.route("/",methods=["GET"])
+def index():
+    return resposta()
+
+
+@app.route("/classificar",methods=["POST"])
+@app.route("/api/classificar",methods=["POST"])
+def upload():
+    arquivo=request.files.get("imagem")
+    if not arquivo:
+        return resposta(erro="Selecione uma imagem PNG ou JPEG.",codigo=400)
+    try:
+        im=abrir(arquivo.stream.read(LIMITE_BYTES+1))
+    except ValueError as e:
+        return resposta(erro=str(e),codigo=400)
+    return resposta(r=classificar(im))
+
+
+@app.get("/demo/<int:indice>.png")
+def demo(indice):
+    if indice>=len(CLASSES):
+        abort(404)
+    out=BytesIO()
+    ilustração(CLASSES[indice],5800+indice).save(out,"PNG")
+    out.seek(0)
+    return send_file(out,mimetype="image/png")
+
+
+if __name__=="__main__":
+    app.run(host="127.0.0.1",port=8000)

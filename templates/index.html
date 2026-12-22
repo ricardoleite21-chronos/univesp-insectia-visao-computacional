@@ -1,0 +1,19 @@
+<!doctype html><html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InsectIA · Laboratório de visão</title><link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+</head><body><a href="#conteudo" class="skip">Pular para o conteúdo</a>
+<header><div class="wrap"><span class="rubrica">PORTFÓLIO ACADÊMICO · UNIVESP</span>
+<h1>InsectIA Lab</h1><p>Laboratório didático de classificação visual com ilustrações sintéticas, execução local e resultado inconclusivo quando necessário.</p>
+</div></header>
+<main id="conteudo" class="wrap"><div class="grid">
+<section class="painel"><h2>Classificar uma ilustração</h2>
+<form action="{{url_for('upload')}}" enctype="multipart/form-data" method="post">
+<label for="imagem">Imagem estática PNG ou JPEG de até 2 MiB</label><input id="imagem" name="imagem" type="file" accept="image/png,image/jpeg" required><button>Classificar</button>
+</form><p>Treinado em desenhos sintéticos, não validado em fotografias ou identificação de espécies. A imagem não é gravada pela aplicação nem encaminhada a serviços externos.</p>
+{% if erro %}<p role="alert" class="alerta">{{erro}}</p>{% endif %}
+{% if r %}<div class="resultado" role="status"><strong>{{r.classe or "Inconclusivo"}}</strong>
+{% if r.classe %}<p>Distância: {{r.distancia}} · Margem: {{r.margem}}. Não são probabilidades.</p>{% else %}<p>{{r.motivo}}</p>{% endif %}</div>{% endif %}
+</section>
+<section class="painel"><h2>Exemplos autorais</h2><p>Baixe um exemplo e teste pelo formulário.</p><ul class="demo">
+{% for c in classes %}<li><a href="{{url_for('demo',indice=loop.index0)}}" download><img width="80" height="80" alt="" src="{{url_for('demo',indice=loop.index0)}}"><span>{{c}}</span></a></li>{% endfor %}</ul>
+</section></div></main><footer class="wrap">Releitura independente do InsectIA coletivo. Sem identificação taxonômica garantida.</footer></body></html>

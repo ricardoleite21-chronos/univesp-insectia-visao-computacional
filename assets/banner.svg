@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="220" viewBox="0 0 1100 220" role="img" aria-label="InsectIA Lab">
+<defs><linearGradient id="bg"><stop stop-color="#172d46"/><stop offset="1" stop-color="#125c50"/></linearGradient></defs><rect width="1100" height="220" rx="22" fill="url(#bg)"/>
+<g fill="none" stroke="#9ae8d0" stroke-width="4"><rect x="861" y="48" width="150" height="116" rx="22"/><path d="M936 68v78m0-40c-85-75-79 38 0 11m0-11c85-75 79 38 0 11"/></g>
+<g font-family="system-ui,sans-serif"><text x="54" y="59" fill="#a7e7d2" font-size="18" letter-spacing="3">RELEITURA AUTORAL · UNIVESP</text><text x="51" y="128" fill="white" font-size="62" font-weight="700">InsectIA Lab</text>
+<text x="55" y="171" fill="#d3f5e9" font-size="22">Visão computacional didática · Dados sintéticos · Abstenção</text></g></svg>

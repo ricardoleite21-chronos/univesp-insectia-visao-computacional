@@ -1,0 +1,42 @@
+{
+  "Borboleta": {
+    "Borboleta": 30,
+    "Gafanhoto": 0,
+    "Joaninha": 0,
+    "Libélula": 0,
+    "Mosquito": 0,
+    "Abstenção": 0
+  },
+  "Gafanhoto": {
+    "Borboleta": 0,
+    "Gafanhoto": 30,
+    "Joaninha": 0,
+    "Libélula": 0,
+    "Mosquito": 0,
+    "Abstenção": 0
+  },
+  "Joaninha": {
+    "Borboleta": 0,
+    "Gafanhoto": 0,
+    "Joaninha": 30,
+    "Libélula": 0,
+    "Mosquito": 0,
+    "Abstenção": 0
+  },
+  "Libélula": {
+    "Borboleta": 0,
+    "Gafanhoto": 0,
+    "Joaninha": 0,
+    "Libélula": 30,
+    "Mosquito": 0,
+    "Abstenção": 0
+  },
+  "Mosquito": {
+    "Borboleta": 0,
+    "Gafanhoto": 0,
+    "Joaninha": 0,
+    "Libélula": 0,
+    "Mosquito": 30,
+    "Abstenção": 0
+  }
+}
