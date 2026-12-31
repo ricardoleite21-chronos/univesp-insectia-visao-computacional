@@ -1,19 +1,36 @@
-<!doctype html><html lang="pt-BR"><head>
+<!doctype html>
+<html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>InsectIA · Laboratório de visão</title><link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
-</head><body><a href="#conteudo" class="skip">Pular para o conteúdo</a>
-<header><div class="wrap"><span class="rubrica">PORTFÓLIO ACADÊMICO · UNIVESP</span>
-<h1>InsectIA Lab</h1><p>Laboratório didático de classificação visual com ilustrações sintéticas, execução local e resultado inconclusivo quando necessário.</p>
-</div></header>
-<main id="conteudo" class="wrap"><div class="grid">
-<section class="painel"><h2>Classificar uma ilustração</h2>
-<form action="{{url_for('upload')}}" enctype="multipart/form-data" method="post">
-<label for="imagem">Imagem estática PNG ou JPEG de até 2 MiB</label><input id="imagem" name="imagem" type="file" accept="image/png,image/jpeg" required><button>Classificar</button>
-</form><p>Treinado em desenhos sintéticos, não validado em fotografias ou identificação de espécies. A imagem não é gravada pela aplicação nem encaminhada a serviços externos.</p>
-{% if erro %}<p role="alert" class="alerta">{{erro}}</p>{% endif %}
-{% if r %}<div class="resultado" role="status"><strong>{{r.classe or "Inconclusivo"}}</strong>
-{% if r.classe %}<p>Distância: {{r.distancia}} · Margem: {{r.margem}}. Não são probabilidades.</p>{% else %}<p>{{r.motivo}}</p>{% endif %}</div>{% endif %}
+<title>InsectIA V2 | Laboratório de Visão Computacional</title>
+<link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+</head><body>
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+<header><div class="wrap"><div class="top"><span class="rubrica">UNIVESP · PORTFÓLIO ACADÊMICO</span><span class="badge">V2 · PRIVADO</span></div>
+<h1>Insect<span>IA</span> Lab</h1><p>Visão computacional em prática. Explore classificação de desenhos, pré-processamento e abstenção.</p>
+<div class="tags"><span>5 categorias</span><span>Processamento local</span><span>Sem persistência de imagens</span></div></div></header>
+<main id="conteudo" class="wrap">
+<div class="notice"><strong>Laboratório didático</strong> · Releitura individual de uma proposta coletiva. Não identifica espécies e não foi validado em fotografias reais.</div>
+<div class="grid">
+<section class="painel"><span class="eyebrow">ETAPA 01</span><h2>Classifique sua imagem</h2>
+<p>Envie um desenho estático PNG ou JPEG de até 2 MiB, entre 24 e 2.500 px por lado.</p>
+<form action="{{url_for('upload_html')}}" enctype="multipart/form-data" method="post">
+<label for="imagem">Selecione a imagem</label>
+<input id="imagem" name="imagem" type="file" accept="image/png,image/jpeg" required>
+<button type="submit">Classificar imagem</button></form>
+<p class="muted">O arquivo é processado em memória e não é encaminhado a serviços externos.</p>
+{% if erro %}<div role="alert" class="alerta"><strong>Não foi possível classificar</strong><p>{{erro}}</p></div>{% endif %}
+{% if r %}<div class="resultado" role="status">
+<span class="eyebrow">RESULTADO</span><strong>{{r.classe or "Inconclusivo"}}</strong>
+{% if amostra is not none %}<img class="resultado-img" width="128" height="128" alt="Ilustração sintética analisada" src="{{url_for('demo',indice=amostra)}}">{% endif %}
+{% if r.classe %}<dl><div><dt>Distância</dt><dd>{{r.distancia}}</dd></div><div><dt>Margem</dt><dd>{{r.margem}}</dd></div></dl><p class="muted">Distância e margem são medidas do classificador, não probabilidades.</p>
+{% else %}<p>{{r.motivo}}</p>{% endif %}</div>{% endif %}
 </section>
-<section class="painel"><h2>Exemplos autorais</h2><p>Baixe um exemplo e teste pelo formulário.</p><ul class="demo">
-{% for c in classes %}<li><a href="{{url_for('demo',indice=loop.index0)}}" download><img width="80" height="80" alt="" src="{{url_for('demo',indice=loop.index0)}}"><span>{{c}}</span></a></li>{% endfor %}</ul>
-</section></div></main><footer class="wrap">Releitura independente do InsectIA coletivo. Sem identificação taxonômica garantida.</footer></body></html>
+<section class="painel"><span class="eyebrow">ETAPA 02</span><h2>Experimente os cinco desenhos</h2><p>Teste diretamente no classificador ou baixe a ilustração para usar no formulário.</p>
+<ul class="demo">{% for c in classes %}<li><form action="{{url_for('exemplo',indice=loop.index0)}}" method="post">
+<img width="96" height="96" alt="Desenho sintético de {{c}}" src="{{url_for('demo',indice=loop.index0)}}">
+<strong>{{c}}</strong><button type="submit" aria-label="Testar {{c}}">Testar</button></form>
+<a href="{{url_for('demo',indice=loop.index0)}}" download>Baixar PNG</a></li>{% endfor %}</ul>
+</section></div>
+<section class="painel fluxo"><span class="eyebrow">COMO FUNCIONA</span><h2>Da imagem ao resultado</h2>
+<ol><li><strong>Validação</strong><span>Formato, dimensões, integridade e limite de bytes.</span></li><li><strong>Preparação</strong><span>Cinza, contraste, silhueta e matriz 24 × 24.</span></li><li><strong>Comparação</strong><span>Vizinho mais próximo, usando desenhos autorais.</span></li><li><strong>Abstenção</strong><span>Resultado inconclusivo para padrões ambíguos.</span></li></ol></section>
+</main><footer class="wrap">InsectIA V2 · Releitura didática independente do projeto coletivo. Sem homologação taxonômica.</footer></body></html>
