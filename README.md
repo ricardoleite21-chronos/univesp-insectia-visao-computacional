@@ -8,7 +8,7 @@
 
 ## Trabalho acadêmico — UNIVESP
 
-**Identificação de insetos via aprendizado de máquina** (2023), trabalho coletivo do curso de Ciência de Dados da UNIVESP. O documento de 22 páginas identifica-se na folha de rosto como pré-projeto de pesquisa submetido à disciplina Trabalho de Conclusão de Curso; Ricardo confirma que este é o seu documento de TCC. A autoria coletiva e o conteúdo original estão preservados.
+**Identificação de insetos via aprendizado de máquina** (2023), trabalho coletivo do curso de Ciência de Dados da UNIVESP. O documento de 22 páginas identifica-se na folha de rosto como pré-projeto de pesquisa submetido à disciplina Trabalho de Conclusão de Curso; A autoria coletiva e o conteúdo original estão preservados.
 
 [Consultar o documento acadêmico (PDF, 22 páginas)](docs/tcc-univesp-identificacao-de-insetos-2023.pdf)
 
